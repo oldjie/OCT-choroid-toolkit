@@ -7,7 +7,7 @@ from .model import UNet
 def normalize(image):
     image = image.astype(np.float32)
     low, high = np.percentile(image, (1, 99))
-    return np.clip((image - low) / max(high - low, 1e-6), 0, 1)
+    return np.clip((image - low) / max(high - low, 1e-6), 0, 1).astype(np.float32)
 
 def load_models(paths, device):
     models = []

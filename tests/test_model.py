@@ -17,7 +17,8 @@ except ImportError:
 class ModelTests(unittest.TestCase):
     def test_forward_backward_and_checkpoint(self):
         from oct_choroid.model import UNet, CombinedLoss
-        from oct_choroid.inference import load_models, predict
+        from oct_choroid.inference import load_models, predict, normalize
+        self.assertEqual(normalize(np.zeros((8, 8), dtype=np.uint8)).dtype, np.dtype('float32'))
         torch.set_num_threads(2)
         model = UNet()
         prediction = model(torch.randn(2, 1, 32, 48))
