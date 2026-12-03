@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oct-choroid-toolkit"
+version = "0.1.0"
+description = "Local OCT cropping, annotation, fovea localization and choroidal thickness tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy>=1.24", "opencv-python>=4.8"]
+
+[project.optional-dependencies]
+ml = ["torch>=2.6", "scikit-learn>=1.3", "tqdm>=4.65"]
+
+[project.scripts]
+oct-choroid = "oct_choroid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
