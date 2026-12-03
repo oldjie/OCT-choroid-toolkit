@@ -6,7 +6,6 @@
 
 Crop scans, inspect annotations, locate the fovea and export choroidal thickness.
 
-Python 3.10+ &nbsp; / &nbsp; Local processing &nbsp; / &nbsp; MIT
 
 </div>
 
